@@ -1,139 +1,137 @@
 import Image from "next/image";
-import { links, profile, steps } from "@/content/profile";
+import { shots } from "@/content/gallery";
+import { highlights, links, profile, steps } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { hackathons, timeline } from "@/content/timeline";
+import { Actions } from "./components/actions";
 import { Copy } from "./components/copy";
+import { CopyEmail } from "./components/copy-email";
+import { Highlights } from "./components/highlights";
+import { PhotoGlobe } from "./components/photo-globe";
+import { PhotoRows } from "./components/photo-rows";
+import { ProfileHeader } from "./components/profile-header";
+import { TopBar } from "./components/top-bar";
+import { WorkGrid, type Tile } from "./components/work-grid";
 
-const h2 = "mt-16 mb-5 text-2xl font-semibold";
-const link = "underline decoration-plum underline-offset-4 hover:text-plum";
+// p = project, l = life photo
+const order = "pplplpplplpl";
 
-// Plain structure only. The real layout comes after a design direction is picked.
+function feed(): Tile[] {
+  const work = [...projects];
+  const life = shots("feed", 5, 31);
+  return [...order].map((kind) => {
+    if (kind === "l") return { shot: life.shift()! };
+    const project = work.shift()!;
+    return { project, shot: shots(project.slug, 1, projects.indexOf(project) * 3 + 2)[0] };
+  });
+}
+
 export default function Home() {
+  const rows = shots("rows", 16, 60);
   return (
-    <main className="mx-auto max-w-4xl px-5 py-12">
-      <header>
-        <Image
-          src={profile.avatar.src}
-          alt={profile.avatar.alt}
-          width={240}
-          height={240}
-          loading="eager"
-        />
-        <h1 className="text-4xl font-semibold">{profile.name}</h1>
-        <p className="mt-1 text-muted">{profile.kicker.join(" · ")}</p>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed">{profile.hero}</p>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-muted">
-          {profile.meta.map((m) => (
-            <li key={m}>{m}</li>
-          ))}
-        </ul>
-        <ul className="mt-6 flex gap-8">
-          {profile.stats.map((s) => (
-            <li key={s.label}>
-              <strong>{s.value}</strong> {s.label}
-            </li>
-          ))}
-        </ul>
-        <ul className="mt-6 flex flex-wrap gap-6">
-          <li>
-            {links.resume ? (
-              <a className={link} href={links.resume}>
-                Resume
-              </a>
-            ) : (
-              <Copy>[TODO: resume PDF]</Copy>
-            )}
-          </li>
-          <li>
-            <a className={link} href={`mailto:${links.email}`}>
-              Email
-            </a>
-          </li>
-          <li>
-            <a className={link} href={links.linkedin} rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a className={link} href={links.github} rel="noopener noreferrer">
-              GitHub
-            </a>
-          </li>
-        </ul>
-      </header>
+    <div id="top">
+      <TopBar />
+      <main>
+        <ProfileHeader />
+        <Highlights stories={highlights.map((label, i) => ({ label, shots: shots(label, 3, i * 4 + 1) }))} />
 
-      <section aria-labelledby="work">
-        <h2 id="work" className={h2}>
-          Work
-        </h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {projects.map((p) => (
-            <li key={p.slug} className="rounded-xl border border-line bg-surface p-5">
-              <h3 className="text-lg font-semibold">
-                {p.title}
-                {p.badge && (
-                  <span className="ml-2 rounded-full bg-plum px-2 py-0.5 text-xs text-bg">
-                    {p.badge}
-                  </span>
-                )}
-              </h3>
-              <p className="mt-1">{p.outcome}</p>
-              <p className="mt-3 text-sm text-muted">
-                <Copy>{`${p.role}, ${p.context}, ${p.dates}`}</Copy>
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section id="work" aria-label="Work" className="wrap border-t border-line pt-5">
+          <WorkGrid tiles={feed()} />
+        </section>
 
-      <section aria-labelledby="think">
-        <h2 id="think" className={h2}>
-          How I think
-        </h2>
-        <ol className="list-decimal space-y-3 pl-5">
-          {steps.map((s) => (
-            <li key={s.title}>
-              <strong>{s.title}</strong>
-              <p className="text-muted">{s.evidence.join(". ")}.</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+        {/* Stays dark in both themes, so the photos glow. */}
+        <section id="photos" className="mt-28 bg-[#130c11] pt-20 pb-6 text-[#f7eee2]">
+          <div className="wrap">
+            <h2 className="title">My camera roll</h2>
+            <p className="mt-3 text-lg text-[#b9a7af]">
+              Drag to wander, pinch or tap the buttons to zoom, and open any photo you like.
+            </p>
+          </div>
+          <PhotoGlobe shots={shots("dump", 24, 11)} />
+        </section>
 
-      <section aria-labelledby="timeline">
-        <h2 id="timeline" className={h2}>
-          Timeline
-        </h2>
-        {timeline.map((t) => (
-          <div key={t.period} className="mb-6">
-            <h3 className="font-semibold">{t.period}</h3>
-            <ul>
-              {t.entries.map((e) => (
-                <li key={e.org + e.role} className="mt-2">
-                  {e.role === e.org ? e.org : `${e.role}, ${e.org}`}{" "}
-                  <span className="text-muted">({e.dates})</span>
-                  {e.line && <p className="text-muted">{e.line}</p>}
+        <section className="pt-24">
+          <div className="wrap mb-9">
+            <h2 className="title">Life, captioned</h2>
+            <p className="mt-3 text-lg text-muted pointer-coarse:hidden">Move your mouse along a row to steer it.</p>
+          </div>
+          <PhotoRows rows={[rows.slice(0, 8), rows.slice(8)]} />
+        </section>
+
+        <section id="think" className="wrap pt-32">
+          <h2 className="title">How I think</h2>
+          <ol className="mt-10 grid gap-8 lg:grid-cols-5 lg:gap-6">
+            {steps.map((s, i) => (
+              <li key={s.title} className="border-t-2 border-plum pt-4">
+                <h3 className="font-display text-2xl leading-tight">
+                  <span className="mr-2 text-gold lg:mb-2 lg:block">{i + 1}</span>
+                  {s.title}
+                </h3>
+                {s.evidence.map((e) => (
+                  <p key={e} className="mt-3 text-[15px] leading-snug text-muted">
+                    {e}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="timeline" className="wrap pt-32">
+          <h2 className="title mb-10">Timeline</h2>
+          {timeline.map((t) => (
+            <div key={t.period} className="grid gap-x-10 gap-y-4 border-t border-line py-8 md:grid-cols-[240px_1fr]">
+              <h3 className="font-semibold text-plum">{t.period}</h3>
+              <ul className="grid gap-6">
+                {t.entries.map((e) => (
+                  <li key={e.org + e.role} className="grid gap-x-6 sm:grid-cols-[1fr_auto]">
+                    <p className="text-xl font-semibold">{e.role}</p>
+                    <p className="text-muted sm:text-right">{e.dates}</p>
+                    {e.org !== e.role && <p className="text-muted">{e.org}</p>}
+                    {e.line && <p className="mt-1 sm:col-span-2">{e.line}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div className="grid gap-x-10 gap-y-4 border-y border-line py-8 md:grid-cols-[240px_1fr]">
+            <h3 className="font-semibold text-plum">Hackathons</h3>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {hackathons.map((h) => (
+                <li key={h.name} className="rounded-xl bg-surface px-5 py-4">
+                  <p className="font-semibold">
+                    <Copy>{h.name}</Copy>
+                  </p>
+                  <p className="text-muted">
+                    <Copy>{h.project}</Copy>
+                  </p>
                 </li>
               ))}
             </ul>
           </div>
-        ))}
-        <h3 className="font-semibold">Hackathons</h3>
-        <ul>
-          {hackathons.map((h) => (
-            <li key={h.name}>
-              <Copy>{`${h.name}: ${h.project}`}</Copy>
-            </li>
-          ))}
-        </ul>
-      </section>
+        </section>
 
-      <footer className="mt-16 border-t border-line pt-6">
-        <h2 className="text-2xl font-semibold">Let&apos;s talk</h2>
-        <a className={link} href={`mailto:${links.email}`}>
-          {links.email}
-        </a>
+        <section id="talk" className="wrap grid items-end gap-x-10 pt-32 md:grid-cols-[1fr_auto]">
+          <div className="pb-16">
+            <h2 className="title">Let&apos;s talk</h2>
+            <p className="mt-4 mb-6 text-lg break-words text-muted">{links.email}</p>
+            <div className="flex flex-wrap gap-2">
+              <CopyEmail email={links.email} />
+              <Actions />
+            </div>
+          </div>
+          <Image
+            src={profile.avatar.src}
+            alt=""
+            width={340}
+            height={340}
+            className="-mb-[22px] justify-self-center"
+          />
+        </section>
+      </main>
+      <footer className="relative border-t border-line bg-bg py-8 text-muted">
+        <p className="wrap">Mahek Abdul-Wahid</p>
       </footer>
-    </main>
+    </div>
   );
 }
