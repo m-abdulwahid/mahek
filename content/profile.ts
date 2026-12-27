@@ -30,7 +30,8 @@ export const links = {
   resume: null as string | null,
 };
 
-export const highlights: { label: string; photoIds: string[] }[] = [];
+// TODO: example labels until Mahek picks her own. Each label is a category in captions.md.
+export const highlights = ["build", "research", "lead", "community", "life"];
 
 export const steps = [
   {
