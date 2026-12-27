@@ -1,0 +1,49 @@
+.dialog {
+  margin: auto;
+  width: min(460px, 100vw);
+  height: min(820px, 100dvh);
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #130c11;
+  color: #fff;
+  touch-action: none;
+  user-select: none;
+}
+.dialog[open] {
+  animation: open 260ms var(--ease-out);
+}
+.dialog::backdrop {
+  background: rgb(10 5 9 / 0.86);
+}
+@keyframes open {
+  from { opacity: 0; scale: 0.95; }
+}
+.photo {
+  position: absolute;
+  inset: 0;
+}
+.top,
+.bottom {
+  position: absolute;
+  inset-inline: 0;
+  padding: 16px;
+  pointer-events: none;
+}
+.top { top: 0; background: linear-gradient(rgb(10 5 9 / 0.72), transparent); padding-bottom: 48px; }
+.bottom { bottom: 0; background: linear-gradient(transparent, rgb(10 5 9 / 0.85)); padding-top: 90px; }
+.dialog button { pointer-events: auto; }
+.bars { display: flex; gap: 4px; }
+.bars span { flex: 1; height: 3px; border-radius: 9px; background: rgb(255 255 255 / 0.32); overflow: hidden; }
+.bars i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.bars i[data-state="done"] { transform: none; }
+.bars i[data-state="playing"] { animation: fill 5s linear forwards; }
+@keyframes fill { to { transform: none; } }
+@media (max-width: 520px) {
+  .dialog { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] { animation-name: fade; }
+}
+@keyframes fade { from { opacity: 0; } }
