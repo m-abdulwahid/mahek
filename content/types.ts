@@ -1,10 +1,11 @@
-export type Category = "build" | "research" | "lead";
+import type { Verb } from "./verbs";
 
 /** Anything not known yet is written as "[TODO: what is missing]" so it stays visible. */
 export type Project = {
   slug: string;
   title: string;
-  category: Category;
+  /** The part of her sentence this belongs to. */
+  verb: Verb;
   context: string;
   /** One line for the tile. */
   outcome: string;
@@ -28,7 +29,7 @@ export type Photo = {
   blurDataURL: string;
   alt: string;
   caption: string;
-  /** Highlight name, project slug or "dump". */
+  /** spot, build, lead, tell, life, or a project slug (its cover). */
   category: string;
   /** object-position, set toward faces. */
   focus: string;

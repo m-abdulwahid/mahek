@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     slug: "smart-bike",
     title: "Smart-Bike",
-    category: "build",
+    verb: "build",
     context: "ELEC 290 team project",
     outcome: "Clip-on bike safety with blind-spot detection at 3.5 m+",
     role: "[TODO: role]",
@@ -31,7 +31,7 @@ export const projects: Project[] = [
   {
     slug: "qbit",
     title: "QBIT First Year Program",
-    category: "lead",
+    verb: "lead",
     context: "QBIT",
     outcome: "Mentoring first-years and testing 3D-printed tourniquets",
     role: "First Year Program Coordinator",
@@ -52,7 +52,7 @@ export const projects: Project[] = [
   {
     slug: "scambench",
     title: "ScamBench",
-    category: "research",
+    verb: "spot",
     context: "QMIND",
     outcome: "Asking what AI does to the people on the receiving end",
     role: "Design team member",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
   {
     slug: "kitchen-companion",
     title: "Kitchen Companion",
-    category: "build",
+    verb: "build",
     context: "Hack the North",
     outcome: "Whiskers: search recipes or upload your own cookbook",
     role: "[TODO: role]",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
   {
     slug: "atelier",
     title: "Atelier",
-    category: "build",
+    verb: "build",
     context: "Ignition Hacks 2026",
     outcome: "An AI fitting room built around a question of trust",
     role: "[TODO: role]",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
   {
     slug: "qec",
     title: "Queen's Engineering Competition",
-    category: "lead",
+    verb: "tell",
     context: "QEC",
     outcome: "Communications challenges that bridge technical work and real-world impact",
     role: "Communications Challenge Coordinator",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: "deca",
     title: "DECA",
-    category: "lead",
+    verb: "lead",
     context: "High school",
     outcome: "Led 250+ students as president",
     role: "President",

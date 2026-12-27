@@ -1,4 +1,7 @@
+import type { Verb } from "./verbs";
+
 export type TimelineEntry = {
+  verb: Verb;
   role: string;
   org: string;
   dates: string;
@@ -11,13 +14,13 @@ export const timeline: { period: string; entries: TimelineEntry[] }[] = [
     entries: [
       {
         role: "Communications Challenge Coordinator",
-        org: "Queen's Engineering Competition",
+        org: "Queen's Engineering Competition", verb: "tell",
         dates: "Since 2026",
         line: "Designing challenges that bridge technical work and real-world impact.",
       },
       {
         role: "Design team member, ScamBench",
-        org: "QMIND",
+        org: "QMIND", verb: "spot",
         dates: "Oct 2026 – present",
         line: "Researching how AI affects people.",
       },
@@ -28,11 +31,11 @@ export const timeline: { period: string; entries: TimelineEntry[] }[] = [
     entries: [
       {
         role: "First Year Program Coordinator",
-        org: "QBIT",
+        org: "QBIT", verb: "lead",
         dates: "2025 – Spring 2026",
         line: "Coordinated and mentored first-years, and tested 3D-printed tourniquet prototypes.",
       },
-      { role: "Sales Associate", org: "Best Buy", dates: "Apr – Sep 2026" },
+      { role: "Sales Associate", org: "Best Buy", verb: "tell", dates: "Apr – Sep 2026" },
     ],
   },
   {
@@ -40,13 +43,13 @@ export const timeline: { period: string; entries: TimelineEntry[] }[] = [
     entries: [
       {
         role: "President",
-        org: "DECA",
+        org: "DECA", verb: "lead",
         dates: "2022 – 2025",
         line: "Led 250+ students.",
       },
       {
         role: "Deputy PM of Student Voice",
-        org: "Student Council",
+        org: "Student Council", verb: "lead",
         dates: "2022 – 2025",
       },
     ],
@@ -56,13 +59,13 @@ export const timeline: { period: string; entries: TimelineEntry[] }[] = [
     entries: [
       {
         role: "Youth in Policing",
-        org: "Youth in Policing",
+        org: "Youth in Policing", verb: "lead",
         dates: "Nov 2024 – Mar 2025",
         line: "Led networking for 100+ people aged 14 to 24.",
       },
       {
         role: "Marketing Executive",
-        org: "Muslim Student Association",
+        org: "Muslim Student Association", verb: "tell",
         dates: "2023 – 2025",
       },
     ],
