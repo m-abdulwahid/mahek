@@ -1,0 +1,44 @@
+.frame {
+  position: relative;
+  height: clamp(520px, 82svh, 860px);
+  overflow: hidden;
+  perspective: 1500px;
+  cursor: grab;
+  user-select: none;
+  /* Up and down still scrolls the page on phones; sideways drags and pinches are ours. */
+  touch-action: pan-y;
+  mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+}
+.frame:active { cursor: grabbing; }
+.frame:focus-visible { outline-offset: -4px; }
+.world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+.tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 13%;
+  backface-visibility: hidden;
+  visibility: hidden;
+  background: #20161d;
+}
+.moving .tile { will-change: transform, opacity; }
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 34px 12px 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  background: linear-gradient(transparent, rgb(10 5 9 / 0.78));
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.tile[data-near] .caption { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .caption { opacity: 1; }
+}
