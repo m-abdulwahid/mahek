@@ -1,0 +1,168 @@
+import type { Project } from "../types";
+
+export const projects: Project[] = [
+  {
+    slug: "smart-bike",
+    title: "Smart-Bike",
+    category: "build",
+    context: "ELEC 290 team project",
+    outcome: "Clip-on bike safety with blind-spot detection at 3.5 m+",
+    role: "[TODO: role]",
+    team: "[TODO: team size]",
+    dates: "[TODO: dates]",
+    tags: ["Arduino", "ESP32-CAM", "Autodesk Fusion", "Sensors"],
+    breakdown: [
+      {
+        heading: "What it is",
+        body: "A clip-on safety system for Kingston cyclists.",
+      },
+      {
+        heading: "How it works",
+        body: "Two HC-SR04 ultrasonic sensors watch the blind spots and an ESP32-CAM faces forward. An Arduino Uno drives the alerts: LED, buzzer, Bluetooth and haptics. A photoresistor dims the lights automatically. Power is split between a 12 V AA pack and a 7.4 V LiPo, and the mounts were designed in CAD.",
+      },
+      {
+        heading: "What testing showed",
+        body: "Blind-spot detection at 3.5 m+. LED, buzzer and auto-dimming working. Camera faults detected in under 2 seconds. Over 20 minutes of battery. Turn signals and haptics are partial.",
+      },
+    ],
+    links: [],
+    caseStudy: false,
+  },
+  {
+    slug: "qbit",
+    title: "QBIT First Year Program",
+    category: "lead",
+    context: "QBIT",
+    outcome: "Mentoring first-years and testing 3D-printed tourniquets",
+    role: "First Year Program Coordinator",
+    team: "[TODO: team size]",
+    dates: "2025 – Spring 2026",
+    tags: ["3D printing", "Mentoring", "Testing"],
+    breakdown: [
+      {
+        heading: "What I did",
+        body: "Tested 3D-printed tourniquet prototypes, coordinated first-years and mentored them.",
+      },
+      { heading: "Outcome", body: "[TODO: outcome]" },
+    ],
+    links: [],
+    badge: "Spotlight",
+    caseStudy: false,
+  },
+  {
+    slug: "scambench",
+    title: "ScamBench",
+    category: "research",
+    context: "QMIND",
+    outcome: "Asking what AI does to the people on the receiving end",
+    role: "Design team member",
+    team: "[TODO: team size]",
+    dates: "Oct 2026 – present",
+    tags: ["AI research", "Human impact"],
+    // Wording from Mahek's current site.
+    breakdown: [
+      {
+        heading: "Why it matters",
+        body: "AI tools are easy to demo and harder to judge. Someone has to ask what happens to real people on the receiving end, and back the answer with evidence.",
+      },
+      {
+        heading: "What we're doing",
+        body: "Building on Fred's study and taking the next steps on the negative impacts of AI: how AI can affect humans, and how to use it in the best way.",
+      },
+      {
+        heading: "Approach",
+        body: "Research first, recommendations second. Frame the question carefully, build on existing work instead of starting from zero, and think hard about second-order effects.",
+      },
+      {
+        heading: "Where it stands",
+        body: "Ongoing research. The honest status is “in progress,” and that's exactly where good questions live before they become findings.",
+      },
+      {
+        heading: "What I'm learning",
+        body: "How to judge a technology by its effects on people, not its demo. That habit travels everywhere, from product decisions to consulting recommendations.",
+      },
+    ],
+    links: [],
+    caseStudy: false,
+  },
+  {
+    slug: "kitchen-companion",
+    title: "Kitchen Companion",
+    category: "build",
+    context: "Hack the North",
+    outcome: "Whiskers: search recipes or upload your own cookbook",
+    role: "[TODO: role]",
+    team: "[TODO: team size]",
+    dates: "[TODO: dates]",
+    tags: ["Python", "Hackathon", "Product"],
+    breakdown: [
+      {
+        heading: "What it is",
+        body: "Recipe discovery in Python, called Whiskers. Explore, search, filter by meal, or upload a cookbook. Every recipe card shows a photo and the minutes it takes.",
+      },
+      { heading: "Outcome", body: "[TODO: outcome]" },
+    ],
+    links: [],
+    caseStudy: false,
+  },
+  {
+    slug: "atelier",
+    title: "Atelier",
+    category: "build",
+    context: "Ignition Hacks 2026",
+    outcome: "An AI fitting room built around a question of trust",
+    role: "[TODO: role]",
+    team: "[TODO: team size]",
+    dates: "2026",
+    tags: ["AI", "Hackathon", "Product"],
+    breakdown: [
+      {
+        heading: "What it is",
+        body: "An AI virtual fitting room. Try pieces on or design your own, compare retailers, or describe the piece you want.",
+      },
+      { heading: "Outcome", body: "[TODO: outcome]" },
+    ],
+    links: [],
+    caseStudy: false,
+  },
+  {
+    slug: "qec",
+    title: "Queen's Engineering Competition",
+    category: "lead",
+    context: "QEC",
+    outcome: "Communications challenges that bridge technical work and real-world impact",
+    role: "Communications Challenge Coordinator",
+    team: "[TODO: team size]",
+    dates: "Since 2026",
+    tags: ["Communication", "Challenge design"],
+    breakdown: [
+      {
+        heading: "What I do",
+        body: "Design communications challenges that bridge technical work and real-world impact.",
+      },
+      { heading: "Outcome", body: "[TODO: outcome]" },
+    ],
+    links: [],
+    caseStudy: false,
+  },
+  {
+    slug: "deca",
+    title: "DECA",
+    category: "lead",
+    context: "High school",
+    outcome: "Led 250+ students as president",
+    role: "President",
+    team: "250+ students",
+    dates: "2022 – 2025",
+    tags: ["Leadership", "Public speaking"],
+    breakdown: [
+      {
+        heading: "What I did",
+        body: "Led 250+ students. Plan, delegate, present, repeat.",
+      },
+      { heading: "Outcome", body: "[TODO: outcome]" },
+    ],
+    links: [],
+    caseStudy: false,
+  },
+];
