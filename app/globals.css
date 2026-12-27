@@ -5,6 +5,11 @@
 /* Dark is the default: the photos carry the colour. */
 :root {
   color-scheme: dark;
+  /* On photos, which stay dark in both themes. */
+  --spot-bright: #f0b84f;
+  --build-bright: #62c3b4;
+  --lead-bright: #e29bd0;
+  --tell-bright: #f58a6c;
   --bg: #130c11;
   --surface: #20161d;
   --raised: #2c1f28;
@@ -14,7 +19,11 @@
   --plum: #dba3cd;
   --on-plum: #2a1023;
   --gold: #ebb355;
-  --glow: rgb(122 48 103 / 0.42);
+  --spot: #f0b84f;
+  --build: #62c3b4;
+  --lead: #e29bd0;
+  --tell: #f58a6c;
+  --life: #a7a3dc;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -29,10 +38,19 @@
   --plum: #6a2a5a;
   --on-plum: #fbf6ec;
   --gold: #c98a1e;
-  --glow: rgb(219 163 205 / 0.4);
+  --spot: #8f5b00;
+  --build: #0f6e63;
+  --lead: #8a2f74;
+  --tell: #b03c1f;
+  --life: #55509a;
 }
 
 @theme inline {
+  --color-spot: var(--spot);
+  --color-build: var(--build);
+  --color-lead: var(--lead);
+  --color-tell: var(--tell);
+  --color-life: var(--life);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
@@ -44,6 +62,13 @@
   --color-gold: var(--gold);
   --font-display: var(--font-gloock), Georgia, serif;
   --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+/* The colour of wherever you are in her sentence. Registered so it can fade. */
+@property --here {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e29bd0;
 }
 
 html {
@@ -98,4 +123,35 @@ button {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* While the planet is still curled up, the feed waits underneath the tiles that will land on it. */
+#work [data-words],
+#work [data-intro] {
+  transition: opacity 420ms ease;
+}
+#work[data-state="curled"] {
+  pointer-events: none;
+}
+#work[data-state="curled"] [data-feed] {
+  opacity: 0;
+}
+#work[data-state="curled"] :is([data-words], [data-intro]) {
+  opacity: 0;
+}
+
+/* The ground at the end of the page: the same planet, seen from close up. */
+.horizon {
+  position: absolute;
+  top: 250px;
+  left: 50%;
+  width: max(1500px, 130vw);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 0, color-mix(in oklab, var(--lead-bright) 40%, #1a0f17), #120910 24%);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--lead-bright) 60%, transparent),
+    0 -6px 40px color-mix(in oklab, var(--lead-bright) 45%, transparent),
+    0 -20px 160px color-mix(in oklab, var(--lead-bright) 30%, transparent);
 }

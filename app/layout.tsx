@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Figtree, Gloock } from "next/font/google";
+import { profile } from "@/content/profile";
 import "./globals.css";
 
 const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--font-gloock" });
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 export const metadata: Metadata = {
-  title: "Mahek Abdul-Wahid",
+  title: profile.name,
+  description: profile.hero,
 };
 
 // Runs before first paint so a saved light theme never flashes dark.

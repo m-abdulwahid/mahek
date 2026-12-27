@@ -1,20 +1,40 @@
 import Image from "next/image";
 import type { Shot } from "@/content/gallery";
+import type { Kind } from "@/content/verbs";
 
-// Sky, horizon, ground, light: each reads like a photo that hasn't come into focus yet.
-const scenes = [
-  ["#33244a", "#c0607a", "#23131f", "#ffc37a"],
-  ["#7fa6bd", "#dfd3bd", "#48604a", "#fff3d6"],
-  ["#4c1f42", "#8f3f74", "#1b0c17", "#eab0d8"],
-  ["#d9a05b", "#a4532f", "#37170f", "#ffe3a3"],
-  ["#1d3148", "#56809a", "#101a26", "#bfe0e8"],
-  ["#e3c9b5", "#b97f72", "#5b3035", "#fff0df"],
-  ["#5b6b45", "#a6a866", "#22291a", "#eef0b8"],
-  ["#241634", "#6a4390", "#0f0917", "#d9b3ff"],
-  ["#c97a80", "#7d3a58", "#2c1220", "#ffd2bd"],
-  ["#9cb4b0", "#5e7f80", "#25383b", "#f1f6e6"],
-  ["#eab355", "#c56a3c", "#4a1d2a", "#fff0b8"],
-];
+// Placeholder light, one family per part of the sentence: sky, horizon, ground, glow.
+const scenes: Record<Kind, [string, string, string, string][]> = {
+  spot: [
+    ["#d9a05b", "#a4532f", "#2f1610", "#ffe9b0"],
+    ["#eabd62", "#b9772f", "#3a1e0f", "#fff3c9"],
+    ["#5f4420", "#c98d35", "#1f130a", "#ffd98a"],
+    ["#f0d29a", "#cf9446", "#4a2a14", "#fff8dd"],
+  ],
+  build: [
+    ["#8fb9b3", "#4d8a86", "#12292c", "#eafff4"],
+    ["#1b3a43", "#3f8c8b", "#0a171b", "#a9f0e0"],
+    ["#5f9c8a", "#2f6660", "#0f2321", "#d8ffe9"],
+    ["#a9c9bd", "#63a096", "#1d3f3e", "#fbfff2"],
+  ],
+  lead: [
+    ["#4c1f42", "#a04a86", "#1b0c17", "#f3bfe2"],
+    ["#c98db8", "#84396f", "#2c1025", "#ffe0f3"],
+    ["#6d2c5d", "#c4649f", "#240d1f", "#ffc9e6"],
+    ["#e0b2d0", "#a8588f", "#421a38", "#fff0fa"],
+  ],
+  tell: [
+    ["#d97a62", "#a23f3f", "#2f0f16", "#ffd9c4"],
+    ["#5a2130", "#d9634f", "#1d0a10", "#ffb596"],
+    ["#eea588", "#c25a4a", "#471820", "#fff0e2"],
+    ["#b04a48", "#e8866a", "#33101a", "#ffd2b5"],
+  ],
+  life: [
+    ["#2b2a4a", "#6f6ba6", "#12111f", "#d6d2ff"],
+    ["#8f93b8", "#5a5c88", "#1e1f35", "#f3f1ff"],
+    ["#3d3560", "#8a6f9e", "#171327", "#f0d9f5"],
+    ["#6b7fa3", "#454f7d", "#161a30", "#dce9ff"],
+  ],
+};
 
 /** Fills its parent, which sets the size. */
 export function ShotView({ shot, sizes, eager }: { shot: Shot; sizes: string; eager?: boolean }) {
@@ -35,19 +55,20 @@ export function ShotView({ shot, sizes, eager }: { shot: Shot; sizes: string; ea
     );
   }
   const n = shot.seed;
-  const [sky, horizon, ground, light] = scenes[(n * 7) % scenes.length];
-  const x = 18 + ((n * 37) % 64);
-  const y = 14 + ((n * 23) % 34);
-  const line = 48 + ((n * 13) % 22);
+  const set = scenes[shot.kind];
+  const [sky, horizon, ground, glow] = set[(n * 3 + (n >> 2)) % set.length];
+  const x = 18 + ((n * 37 + shot.id.length * 11) % 64);
+  const y = 12 + ((n * 23) % 36);
+  const line = 46 + ((n * 13) % 24);
   return (
     <span
       aria-hidden="true"
       className="absolute inset-0"
       style={{
         background: [
-          `radial-gradient(circle at ${x}% ${y}%, ${light}, ${light}aa 9%, ${light}4d 24%, ${light}14 42%, transparent 60%)`,
-          `radial-gradient(60% 46% at ${100 - x}% ${line + 26}%, ${ground}, ${ground}b3 38%, transparent)`,
-          `linear-gradient(${170 + ((n * 11) % 20)}deg, ${sky} 6%, ${horizon} ${line}%, ${ground} ${line + 34}%)`,
+          `radial-gradient(circle at ${x}% ${y}%, ${glow}, ${glow}99 8%, ${glow}40 24%, ${glow}12 42%, transparent 60%)`,
+          `radial-gradient(60% 46% at ${100 - x}% ${line + 28}%, ${ground}, ${ground}b3 38%, transparent)`,
+          `linear-gradient(${168 + ((n * 11) % 24)}deg, ${sky} 6%, ${horizon} ${line}%, ${ground} ${line + 34}%)`,
         ].join(","),
       }}
     />
