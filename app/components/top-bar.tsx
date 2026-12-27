@@ -3,8 +3,6 @@ import { links } from "@/content/profile";
 
 const nav = [
   ["work", "#work"],
-  ["photos", "#photos"],
-  ["how I think", "#think"],
   ["timeline", "#timeline"],
   ["let's talk", "#talk"],
 ];
@@ -21,9 +19,9 @@ function flip() {
 
 export function TopBar() {
   return (
-    <div className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-xl">
-      <div className="wrap flex h-16 items-center gap-6 text-[15px]">
-        <a href="#top" className="mr-auto font-display text-xl">
+    <div className="fixed inset-x-0 top-0 z-40 bg-linear-to-b from-bg from-45% to-transparent pb-4">
+      <div className="wrap flex h-18 max-w-[1320px] md:px-10 items-center gap-6 text-[15px]">
+        <a href="#top" className="mr-auto font-display text-xl whitespace-nowrap">
           Mahek Abdul-Wahid.
         </a>
         <nav aria-label="Sections" className="hidden gap-6 text-muted md:flex">
