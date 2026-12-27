@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Tokens: starting palette. Final values land here once a design direction is picked. */
+:root {
+  color-scheme: light dark;
+  --bg: #faf5e9;
+  --surface: #f4ecdc;
+  --ink: #1a140f;
+  --muted: #6f6458;
+  --line: rgb(26 20 15 / 0.12);
+  --plum: #5e2750;
+  --gold: #c98a1e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15110d;
+    --surface: #201a15;
+    --ink: #f4ecdc;
+    --muted: #a89c8e;
+    --line: rgb(244 236 220 / 0.12);
+    --plum: #c489b6;
+    --gold: #e2a949;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-plum: var(--plum);
+  --color-gold: var(--gold);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 3px;
+}
